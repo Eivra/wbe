@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World 网页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #00c6ff, 0 0 40px #00c6ff;
+            }
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #4dffea, 0 0 40px #4dffea, 0 0 50px #4dffea;
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #e6e6e6;
+        }
+        
+        .message-box {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4dffea;
+        }
+        
+        .hello-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #4dffea;
+        }
+        
+        .intro {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(0, 114, 255, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 114, 255, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        #languageBtn {
+            background: linear-gradient(to right, #FF416C, #FF4B2B);
+        }
+        
+        #languageBtn:hover {
+            box-shadow: 0 8px 20px rgba(255, 65, 108, 0.6);
+        }
+        
+        #colorBtn {
+            background: linear-gradient(to right, #8E2DE2, #4A00E0);
+        }
+        
+        #colorBtn:hover {
+            box-shadow: 0 8px 20px rgba(142, 45, 226, 0.6);
+        }
+        
+        #animateBtn {
+            background: linear-gradient(to right, #56ab2f, #a8e063);
+        }
+        
+        #animateBtn:hover {
+            box-shadow: 0 8px 20px rgba(86, 171, 47, 0.6);
+        }
+        
+        .counter {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: #e6e6e6;
+        }
+        
+        .counter span {
+            font-weight: bold;
+            color: #4dffea;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .world-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            animation: spin 10s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+            
+            .hello-text {
+                font-size: 2rem;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .bounce {
+            animation: bounce 1s ease infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 1.5s ease infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="world-icon">
+        <i class="fas fa-globe-americas"></i>
+    </div>
+    
+    <div class="container">
+        <h1>Hello World</h1>
+        <p class="subtitle">我的第一个网页程序</p>
+        
+        <div class="message-box">
+            <div class="hello-text" id="helloText">Hello, World!</div>
+            <p class="intro" id="introText">这是一个经典的 "Hello World" 网页示例，用于展示基本的 HTML、CSS 和 JavaScript 功能。点击下面的按钮可以与页面进行交互。</p>
+            <p class="intro">这是您第 <span id="visitCount">1</span> 次访问此页面。</p>
+        </div>
+        
+        <div class="controls">
+            <button id="languageBtn">
+                <i class="fas fa-language"></i> 切换语言
+            </button>
+            <button id="colorBtn">
+                <i class="fas fa-palette"></i> 切换主题
+            </button>
+            <button id="animateBtn">
+                <i class="fas fa-play"></i> 动画效果
+            </button>
+            <button id="resetBtn">
+                <i class="fas fa-redo"></i> 重置
+            </button>
+        </div>
+        
+        <div class="counter">
+            页面加载时间: <span id="loadTime">0</span> 秒
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2023 Hello World 网页 | 使用 HTML、CSS 和 JavaScript 创建</p>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const helloText = document.getElementById('helloText');
+        const introText = document.getElementById('introText');
+        const languageBtn = document.getElementById('languageBtn');
+        const colorBtn = document.getElementById('colorBtn');
+        const animateBtn = document.getElementById('animateBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const loadTime = document.getElementById('loadTime');
+        const visitCount = document.getElementById('visitCount');
+        const worldIcon = document.querySelector('.world-icon');
+        
+        // 记录页面加载时间
+        window.addEventListener('load', () => {
+            const loadTimeValue = (performance.now() / 1000).toFixed(2);
+            loadTime.textContent = loadTimeValue;
+        });
+        
+        // 访问计数器
+        let count = localStorage.getItem('visitCount') || 1;
+        visitCount.textContent = count;
+        localStorage.setItem('visitCount', parseInt(count) + 1);
+        
+        // 语言切换
+        const greetings = [
+            { text: "Hello, World!", intro: "这是一个经典的 'Hello World' 网页示例，用于展示基本的 HTML、CSS 和 JavaScript 功能。点击下面的按钮可以与页面进行交互。" },
+            { text: "你好，世界！", intro: "这是一个经典的 'Hello World' 网页示例，用于展示基本的 HTML、CSS 和 JavaScript 功能。点击下面的按钮可以与页面进行交互。" },
+            { text: "Hola, Mundo!", intro: "Este es un ejemplo clásico de página web 'Hello World' que muestra funciones básicas de HTML, CSS y JavaScript. Haz clic en los botones de abajo para interactuar con la página." },
+            { text: "Bonjour, le Monde!", intro: "Ceci est un exemple classique de page web 'Hello World' démontrant les fonctions de base de HTML, CSS et JavaScript. Cliquez sur les boutons ci-dessous pour interagir avec la page." },
+            { text: "Hallo, Welt!", intro: "Dies ist ein klassisches 'Hello World'-Webseitenbeispiel, das grundlegende HTML-, CSS- und JavaScript-Funktionen zeigt. Klicken Sie auf die Schaltflächen unten, um mit der Seite zu interagieren." }
+        ];
+        
+        let languageIndex = 0;
+        
+        languageBtn.addEventListener('click', () => {
+            languageIndex = (languageIndex + 1) % greetings.length;
+            helloText.textContent = greetings[languageIndex].text;
+            introText.textContent = greetings[languageIndex].intro;
+        });
+        
+        // 主题切换
+        const themes = [
+            { bg: "linear-gradient(135deg, #1a2980, #26d0ce)", color: "#4dffea" },
+            { bg: "linear-gradient(135deg, #FF416C, #FF4B2B)", color: "#FFD700" },
+            { bg: "linear-gradient(135deg, #8E2DE2, #4A00E0)", color: "#FFC0CB" },
+            { bg: "linear-gradient(135deg, #56ab2f, #a8e063)", color: "#FFFF00" },
+            { bg: "linear-gradient(135deg, #0f0c29, #302b63)", color: "#00FFFF" }
+        ];
+        
+        let themeIndex = 0;
+        
+        colorBtn.addEventListener('click', () => {
+            themeIndex = (themeIndex + 1) % themes.length;
+            document.body.style.background = themes[themeIndex].bg;
+            helloText.style.color = themes[themeIndex].color;
+            
+            // 更新计数器颜色
+            document.querySelectorAll('.counter span').forEach(span => {
+                span.style.color = themes[themeIndex].color;
+            });
+        });
+        
+        // 动画效果
+        let isAnimating = false;
+        
+        animateBtn.addEventListener('click', () => {
+            if (isAnimating) {
+                // 停止动画
+                helloText.classList.remove('bounce');
+                worldIcon.style.animationPlayState = 'paused';
+                animateBtn.innerHTML = '<i class="fas fa-play"></i> 动画效果';
+                isAnimating = false;
+            } else {
+                // 开始动画
+                helloText.classList.add('bounce');
+                worldIcon.style.animationPlayState = 'running';
+                worldIcon.style.animationDuration = '3s';
+                animateBtn.innerHTML = '<i class="fas fa-stop"></i> 停止动画';
+                isAnimating = true;
+                
+                // 10秒后自动停止动画
+                setTimeout(() => {
+                    if (isAnimating) {
+                        helloText.classList.remove('bounce');
+                        worldIcon.style.animationPlayState = 'paused';
+                        animateBtn.innerHTML = '<i class="fas fa-play"></i> 动画效果';
+                        isAnimating = false;
+                    }
+                }, 10000);
+            }
+        });
+        
+        // 重置按钮
+        resetBtn.addEventListener('click', () => {
+            // 重置语言
+            languageIndex = 0;
+            helloText.textContent = greetings[languageIndex].text;
+            introText.textContent = greetings[languageIndex].intro;
+            
+            // 重置主题
+            themeIndex = 0;
+            document.body.style.background = themes[themeIndex].bg;
+            helloText.style.color = themes[themeIndex].color;
+            document.querySelectorAll('.counter span').forEach(span => {
+                span.style.color = themes[themeIndex].color;
+            });
+            
+            // 停止动画
+            helloText.classList.remove('bounce');
+            worldIcon.style.animationPlayState = 'running';
+            worldIcon.style.animationDuration = '10s';
+            animateBtn.innerHTML = '<i class="fas fa-play"></i> 动画效果';
+            isAnimating = false;
+            
+            // 显示重置提示
+            helloText.classList.add('pulse');
+            setTimeout(() => {
+                helloText.classList.remove('pulse');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
